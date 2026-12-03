@@ -1,0 +1,14 @@
+.vs/
+bin/
+obj/
+
+*.user
+*.suo
+*.pdb
+
+CopilotIndices/
+
+*.pubxml.user
+
+CodeChunks*
+SemanticSymbols*
