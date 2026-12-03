@@ -9,7 +9,7 @@ namespace CRUDAppUsingASPCoreWebAPI.Controllers
 {
     public class StudentController : Controller
     {
-        private string url = "https://localhost:7029/api/StudentAPI/"; //this is our root url
+        private string url = "http://studentmanagementsystemapi.runasp.net/api/StudentAPI/"; //this is our root url
         private HttpClient client = new HttpClient();
         [HttpGet]
         public IActionResult Index()
@@ -58,7 +58,7 @@ namespace CRUDAppUsingASPCoreWebAPI.Controllers
 
 
         //yeh me Update karunga student
-        // to jb aap Edit pr click karoge to aapko https://localhost:7029/api/Student/Edit/16 yeh URL milegi
+        // to jb aap Edit pr click karoge to aapko http://studentmanagementsystemapi.runasp.net/api/Student/Edit/16 yeh URL milegi
         // it means ki yeh Edit ke action method ke pass gya hai aur sath me Id le kr gya hai
         //so It means I have to create an action method jisska naam me edit rakhunga jo ki parameter lega of type integer jiske andar me id store karunga
         //aur store krne ke aad me iss id ke upr job particular student hai uska record me update wale form me display karwayunga
@@ -67,7 +67,7 @@ namespace CRUDAppUsingASPCoreWebAPI.Controllers
         public IActionResult Edit(int id)
         {
             Student std = new Student();
-            //ab me yeha pr yeh wali /api/StudentAPI/{id} https://localhost:7029/api/StudentAPI/2 api hit karunga
+            //ab me yeha pr yeh wali /api/StudentAPI/{id} http://studentmanagementsystemapi.runasp.net/api/StudentAPI/2 api hit karunga
             // aur isske through jo particular student hai uska record me update ke form me update karayunga
             HttpResponseMessage response = client.GetAsync(url+id).Result;
             if (response.IsSuccessStatusCode)
@@ -142,7 +142,7 @@ namespace CRUDAppUsingASPCoreWebAPI.Controllers
         public IActionResult Delete(int id)
         {
             Student std = new Student();
-            //ab me yeha pr yeh wali /api/StudentAPI/{id} https://localhost:7029/api/StudentAPI/2 api hit karunga
+            //ab me yeha pr yeh wali /api/StudentAPI/{id} http://studentmanagementsystemapi.runasp.net/api/StudentAPI/2 api hit karunga
             // aur isske through jo particular student hai uska record me update ke form me update karayunga
             HttpResponseMessage response = client.GetAsync(url + id).Result;
             if (response.IsSuccessStatusCode)
@@ -162,7 +162,7 @@ namespace CRUDAppUsingASPCoreWebAPI.Controllers
         public IActionResult DeleteConfirmed(int id)
         {
             Student std = new Student();
-            //ab me yeha pr yeh wali /api/StudentAPI/{id} https://localhost:7029/api/StudentAPI/2 api hit karunga
+            //ab me yeha pr yeh wali /api/StudentAPI/{id} http://studentmanagementsystemapi.runasp.net/api/StudentAPI/2 api hit karunga
             // aur isske through jo particular student hai uska record me update ke form me update karayunga
             HttpResponseMessage response = client.DeleteAsync(url + id).Result;
             if (response.IsSuccessStatusCode)
