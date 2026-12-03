@@ -1,0 +1,486 @@
+﻿@model IEnumerable<CRUDAppUsingASPCoreWebAPI.Models.Student>
+
+@{
+    ViewData["Title"] = "Student Dashboard";
+
+    var students = Model.ToList();
+
+    var maleCount = students.Count(s =>
+        string.Equals(s.studentGender, "Male",
+            StringComparison.OrdinalIgnoreCase));
+
+    var femaleCount = students.Count(s =>
+        string.Equals(s.studentGender, "Female",
+            StringComparison.OrdinalIgnoreCase));
+
+    var classCount = students
+        .Select(s => s.standard)
+        .Distinct()
+        .Count();
+}
+
+<link rel="stylesheet"
+      href="~/css/student-dashboard.css"
+      asp-append-version="true" />
+
+<div class="cyber-dashboard">
+
+    <!-- HEADER -->
+    <div class="cyber-header mb-4">
+
+        <div class="cyber-header-content">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-8">
+
+                    <span class="cyber-label">
+                        <i class="bi bi-cpu me-1"></i>
+                        STUDENT MANAGEMENT SYSTEM
+                    </span>
+
+                    <h1>Welcome to Your Dashboard</h1>
+
+                    <p>
+                        Your smart space to manage students and academic records.
+                    </p>
+
+                </div>
+
+                <div class="col-md-4 text-md-end mt-4 mt-md-0">
+
+                    <a asp-action="Create" class="cyber-add-btn">
+                        <i class="bi bi-plus-circle-fill"></i>
+                        Add New Student
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- NOTIFICATIONS -->
+    @if (TempData["Insert_message"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+
+            <i class="bi bi-check-circle-fill me-2"></i>
+
+            @TempData["Insert_message"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+
+        </div>
+    }
+
+    @if (TempData["Update_message"] != null)
+    {
+        <div class="alert alert-info alert-dismissible fade show">
+
+            <i class="bi bi-info-circle-fill me-2"></i>
+
+            @TempData["Update_message"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+
+        </div>
+    }
+
+    @if (TempData["Delete_message"] != null)
+    {
+        <div class="alert alert-warning alert-dismissible fade show">
+
+            <i class="bi bi-trash-fill me-2"></i>
+
+            @TempData["Delete_message"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+
+        </div>
+    }
+
+
+    <!-- STATISTICS -->
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-xl-3 col-sm-6">
+
+            <div class="cyber-stat">
+
+                <div class="cyber-stat-icon cyber-purple">
+                    <i class="bi bi-people-fill"></i>
+                </div>
+
+                <div class="cyber-stat-label">
+                    TOTAL STUDENTS
+                </div>
+
+                <h2>@students.Count</h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-xl-3 col-sm-6">
+
+            <div class="cyber-stat">
+
+                <div class="cyber-stat-icon cyber-blue">
+                    <i class="bi bi-gender-male"></i>
+                </div>
+
+                <div class="cyber-stat-label">
+                    MALE STUDENTS
+                </div>
+
+                <h2>@maleCount</h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-xl-3 col-sm-6">
+
+            <div class="cyber-stat">
+
+                <div class="cyber-stat-icon cyber-pink">
+                    <i class="bi bi-gender-female"></i>
+                </div>
+
+                <div class="cyber-stat-label">
+                    FEMALE STUDENTS
+                </div>
+
+                <h2>@femaleCount</h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-xl-3 col-sm-6">
+
+            <div class="cyber-stat">
+
+                <div class="cyber-stat-icon cyber-cyan">
+                    <i class="bi bi-mortarboard-fill"></i>
+                </div>
+
+                <div class="cyber-stat-label">
+                    TOTAL CLASSES
+                </div>
+
+                <h2>@classCount</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- STUDENT DIRECTORY -->
+
+    <div class="cyber-panel">
+
+        <!-- PANEL HEADER -->
+
+        <div class="cyber-panel-header">
+
+            <div class="row align-items-center g-3">
+
+                <div class="col-md-6">
+
+                    <h4 class="cyber-title mb-1">
+
+                        <i class="bi bi-grid-1x2-fill me-2"
+                           style="color:#7047ff"></i>
+
+                        Student Directory
+
+                    </h4>
+
+                    <span class="cyber-subtitle">
+                        Manage and explore your student records
+                    </span>
+
+                </div>
+
+
+                <div class="col-md-6 text-md-end">
+
+                    <input type="text"
+                           id="studentSearch"
+                           class="cyber-search"
+                           placeholder="Search students..."
+                           aria-label="Search students" />
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- STUDENT TABLE -->
+
+        <div class="table-responsive">
+
+            <table class="table cyber-table" id="studentTable">
+
+                <thead>
+
+                    <tr>
+
+                        <th class="ps-4">ID</th>
+
+                        <th>Student Information</th>
+
+                        <th>Gender</th>
+
+                        <th>Age</th>
+
+                        <th>Standard</th>
+
+                        <th>Father Name</th>
+
+                        <th class="text-center">Actions</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    @if (students.Any())
+                    {
+                        @foreach (var item in students)
+                        {
+                            <tr class="student-row">
+
+                                <!-- ID -->
+
+                                <td class="ps-4 fw-bold">
+                                    #@item.id
+                                </td>
+
+
+                                <!-- STUDENT NAME -->
+
+                                <td>
+
+                                    <div class="d-flex align-items-center">
+
+                                        <span class="cyber-avatar">
+
+                                            @(string.IsNullOrWhiteSpace(item.studentName)
+                                                                                ? "?"
+                                                                                : item.studentName.Substring(0, 1).ToUpper())
+
+                                </span>
+
+                                        <span class="cyber-student-name">
+                                            @item.studentName
+                                        </span>
+
+                                    </div>
+
+                                </td>
+
+
+                                <!-- GENDER -->
+
+                                <td>
+
+                                    <span class="cyber-gender">
+                                        @item.studentGender
+                                    </span>
+
+                                </td>
+
+
+                                <!-- AGE -->
+
+                                <td>
+                                    @item.age Years
+                                </td>
+
+
+                                <!-- STANDARD -->
+
+                                <td>
+
+                                    <span class="cyber-class">
+                                        @item.standard
+                                    </span>
+
+                                </td>
+
+
+                                <!-- FATHER NAME -->
+
+                                <td>
+                                    @item.father
+                                </td>
+
+
+                                <!-- ACTIONS -->
+
+                                <td class="text-center">
+
+                                    <a asp-action="Edit"
+                                       asp-route-id="@item.id"
+                                       class="cyber-action cyber-edit"
+                                       title="Edit Student">
+
+                                        <i class="bi bi-pencil-square"></i>
+
+                                    </a>
+
+
+                                    <a asp-action="Details"
+                                       asp-route-id="@item.id"
+                                       class="cyber-action cyber-view"
+                                       title="View Details">
+
+                                        <i class="bi bi-eye-fill"></i>
+
+                                    </a>
+
+
+                                    <a asp-action="Delete"
+                                       asp-route-id="@item.id"
+                                       class="cyber-action cyber-delete"
+                                       title="Delete Student">
+
+                                        <i class="bi bi-trash3-fill"></i>
+
+                                    </a>
+
+                                </td>
+
+                            </tr>
+                                        }
+                    }
+                    else
+                    {
+                        <tr>
+
+                            <td colspan="7">
+
+                                <div class="cyber-empty">
+
+                                    <i class="bi bi-people"></i>
+
+                                    <h5 class="mt-3 fw-bold">
+                                        No Students Found
+                                    </h5>
+
+                                    <p>
+                                        Add your first student to get started.
+                                    </p>
+
+                                    <a asp-action="Create"
+                                       class="btn btn-primary">
+
+                                        <i class="bi bi-plus-circle me-1"></i>
+
+                                        Add Student
+
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- PAGINATION FOOTER -->
+
+        <div class="cyber-footer">
+
+            <!-- RECORD INFORMATION -->
+
+            <div class="cyber-record-info">
+
+                <i class="bi bi-database me-1"></i>
+
+                Showing
+
+                <span id="showingRecords">0</span>
+
+                of
+
+                <span id="totalRecords">@students.Count</span>
+
+                students
+
+            </div>
+
+
+            <!-- PAGINATION BUTTONS -->
+
+            <div class="cyber-pagination">
+
+                <button type="button"
+                        id="prevPage"
+                        class="cyber-page-btn">
+
+                    <i class="bi bi-chevron-left"></i>
+
+                </button>
+
+
+                <div id="paginationNumbers"></div>
+
+
+                <button type="button"
+                        id="nextPage"
+                        class="cyber-page-btn">
+
+                    <i class="bi bi-chevron-right"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+@section Scripts {
+
+    <script src="~/js/student-dashboard.js"
+            asp-append-version="true">
+    </script>
+
+}

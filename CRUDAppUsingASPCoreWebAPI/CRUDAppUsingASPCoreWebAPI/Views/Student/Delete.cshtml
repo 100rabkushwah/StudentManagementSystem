@@ -1,0 +1,128 @@
+﻿@model CRUDAppUsingASPCoreWebAPI.Models.Student
+
+@{
+    ViewData["Title"] = "Delete Student";
+}
+
+<link rel="stylesheet" href="~/css/student-details.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/student-delete.css" asp-append-version="true" />
+
+<div class="student-page">
+
+    <div class="student-card">
+
+        <!-- Header: Same as Details -->
+        <div class="student-top">
+
+            <div class="student-avatar">
+                <i class="bi bi-person-fill"></i>
+            </div>
+
+            <h2>@Model.studentName</h2>
+            <p>Student Profile Details</p>
+
+            <div class="student-id">
+                <i class="bi bi-mortarboard"></i>
+                Student ID : #@Model.id
+            </div>
+
+        </div>
+
+        <!-- Personal Information -->
+        <div class="student-content">
+
+            <div class="section-heading">
+                <i class="bi bi-person-vcard"></i>
+                Personal Information
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+                    <div class="detail-box show">
+                        <div class="detail-icon">
+                            <i class="bi bi-person"></i>
+                        </div>
+                        <div class="detail-label">Student Name</div>
+                        <div class="detail-value">@Model.studentName</div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="detail-box show">
+                        <div class="detail-icon">
+                            <i class="bi bi-gender-ambiguous"></i>
+                        </div>
+                        <div class="detail-label">Gender</div>
+                        <div class="detail-value">@Model.studentGender</div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="detail-box show">
+                        <div class="detail-icon">
+                            <i class="bi bi-calendar-heart"></i>
+                        </div>
+                        <div class="detail-label">Age</div>
+                        <div class="detail-value">@Model.age Years</div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="detail-box show">
+                        <div class="detail-icon">
+                            <i class="bi bi-book"></i>
+                        </div>
+                        <div class="detail-label">Standard</div>
+                        <div class="detail-value">@Model.standard</div>
+                    </div>
+                </div>
+
+                <div class="col-md-12">
+                    <div class="detail-box show">
+                        <div class="detail-icon">
+                            <i class="bi bi-people"></i>
+                        </div>
+                        <div class="detail-label">Father's Name</div>
+                        <div class="detail-value">@Model.father</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Confirmation Message -->
+            <div class="delete-confirmation">
+                <i class="bi bi-exclamation-triangle-fill"></i>
+
+                <div>
+                    <strong>Are you sure?</strong>
+                    <p>Do you really want to delete this student?</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="student-footer">
+
+            <a asp-action="Index" class="btn-custom btn-back">
+                <i class="bi bi-arrow-left"></i>
+                Back to List
+            </a>
+
+            <form asp-action="Delete" method="post">
+
+                <input type="hidden" asp-for="id" />
+
+                <button type="submit" class="btn-custom btn-delete">
+                    <i class="bi bi-trash3-fill"></i>
+                    Delete Student
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,617 @@
+﻿
+/* ==========================================
+   CYBER NEON DARK THEME
+   Student Management Dashboard
+========================================== */
+
+:root {
+    --cyber-primary: #966cff;
+    --cyber-blue: #38a5ff;
+    --cyber-cyan: #00e5ff;
+    --cyber-pink: #ff55c8;
+    --cyber-bg: #080b18;
+    --cyber-surface: #111629;
+    --cyber-surface-2: #171d34;
+    --cyber-border: #292e4b;
+    --cyber-dark: #f3f2ff;
+    --cyber-muted: #929bb8;
+}
+
+.cyber-dashboard {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    padding: 32px 20px;
+    background: var(--cyber-bg);
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    color: #f3f2ff;
+}
+
+    /* Animated Background */
+
+    .cyber-dashboard::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background-image: linear-gradient(rgba(112,71,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(112,71,255,.07) 1px, transparent 1px), radial-gradient(circle at 10% 10%, rgba(112,71,255,.16), transparent 35%), radial-gradient(circle at 90% 80%, rgba(0,180,255,.13), transparent 35%);
+        background-size: 35px 35px, 35px 35px, auto, auto;
+        animation: cyberBackground 18s ease-in-out infinite alternate;
+    }
+
+@keyframes cyberBackground {
+    from {
+        background-position: 0 0, 0 0, 0 0, 0 0;
+    }
+
+    to {
+        background-position: 35px 35px, 35px 35px, 30px 20px, -30px -20px;
+    }
+}
+
+/* Header */
+
+.cyber-header {
+    position: relative;
+    overflow: hidden;
+    padding: 35px;
+    border-radius: 24px;
+    background: linear-gradient(120deg, #171333, #29205e, #102e52);
+    border: 1px solid rgba(150,108,255,.3);
+    box-shadow: 0 0 25px rgba(112,71,255,.12), inset 0 0 25px rgba(112,71,255,.06);
+    color: white;
+}
+
+    .cyber-header::before {
+        content: "";
+        position: absolute;
+        width: 270px;
+        height: 270px;
+        border: 1px solid rgba(0,229,255,.3);
+        border-radius: 50%;
+        right: -55px;
+        top: -145px;
+        box-shadow: 0 0 0 25px rgba(0,229,255,.04), 0 0 0 55px rgba(150,108,255,.04);
+    }
+
+    .cyber-header::after {
+        content: "";
+        position: absolute;
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        right: 20%;
+        bottom: -120px;
+        background: #00e5ff;
+        filter: blur(70px);
+        opacity: .5;
+    }
+
+.cyber-header-content {
+    position: relative;
+    z-index: 2;
+}
+
+.cyber-label {
+    display: inline-block;
+    padding: 7px 13px;
+    border: 1px solid rgba(0,229,255,.3);
+    border-radius: 30px;
+    background: rgba(0,229,255,.08);
+    color: #83efff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.cyber-header h1 {
+    font-size: clamp(25px, 4vw, 36px);
+    font-weight: 800;
+    margin: 15px 0 8px;
+}
+
+.cyber-header p {
+    color: #c2c9e8;
+}
+
+/* Add Button */
+
+.cyber-add-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 13px 21px;
+    background: linear-gradient(100deg, #8255ff, #398eff);
+    color: white;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 0 20px rgba(112,71,255,.3);
+    transition: .3s;
+}
+
+    .cyber-add-btn:hover {
+        color: white;
+        box-shadow: 0 0 30px rgba(112,71,255,.65);
+        transform: translateY(-3px);
+    }
+
+/* Statistics */
+
+.cyber-stat {
+    height: 100%;
+    padding: 24px;
+    background: linear-gradient(145deg, #151b31, #101528);
+    border: 1px solid #292e4b;
+    border-radius: 19px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.25);
+    transition: .3s;
+}
+
+    .cyber-stat:hover {
+        transform: translateY(-6px);
+        border-color: #7958db;
+        box-shadow: 0 0 22px rgba(112,71,255,.17), 0 12px 30px rgba(0,0,0,.25);
+    }
+
+.cyber-stat-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    font-size: 23px;
+    margin-bottom: 17px;
+}
+
+.cyber-purple {
+    background: rgba(150,108,255,.15);
+    color: #ae8cff;
+    box-shadow: 0 0 15px rgba(150,108,255,.12);
+}
+
+.cyber-blue {
+    background: rgba(56,165,255,.15);
+    color: #55b5ff;
+}
+
+.cyber-pink {
+    background: rgba(255,85,200,.15);
+    color: #ff80d9;
+}
+
+.cyber-cyan {
+    background: rgba(0,229,255,.12);
+    color: #00e5ff;
+}
+
+.cyber-stat-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #929bb8;
+}
+
+.cyber-stat h2 {
+    color: #f3f2ff;
+    font-size: 31px;
+    font-weight: 800;
+    margin: 5px 0;
+}
+
+/* Student Directory */
+
+.cyber-panel {
+    background: rgba(17,22,41,.96);
+    border: 1px solid #292e4b;
+    border-radius: 21px;
+    box-shadow: 0 10px 35px rgba(0,0,0,.3);
+    overflow: hidden;
+}
+
+.cyber-panel-header {
+    padding: 25px;
+    border-bottom: 1px solid #292e4b;
+}
+
+.cyber-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #f3f2ff;
+}
+
+.cyber-subtitle {
+    color: #929bb8;
+    font-size: 13px;
+}
+
+/* Search */
+
+.cyber-search {
+    width: 260px;
+    padding: 11px 15px;
+    border: 1px solid #343a5c;
+    border-radius: 11px;
+    outline: none;
+    background: #0c1122;
+    color: white;
+    transition: .3s;
+}
+
+    .cyber-search::placeholder {
+        color: #77809e;
+    }
+
+    .cyber-search:focus {
+        border-color: #966cff;
+        box-shadow: 0 0 0 4px rgba(150,108,255,.13);
+    }
+
+/* Table */
+
+.cyber-table {
+    margin: 0;
+    white-space: nowrap;
+    color: #dce2f7;
+}
+
+    .cyber-table thead th {
+        padding: 17px 15px;
+        background: #191e35;
+        color: #a7afd0;
+        border: none;
+        font-size: 11px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    .cyber-table tbody td {
+        padding: 17px 15px;
+        color: #c0c7e0;
+        border-bottom: 1px solid #252b45;
+        vertical-align: middle;
+    }
+
+    .cyber-table tbody tr {
+        background: transparent;
+        transition: .2s;
+    }
+
+        .cyber-table tbody tr:hover {
+            background: rgba(112,71,255,.09);
+        }
+
+/* Student Avatar */
+
+.cyber-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+    color: white;
+    font-size: 17px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #7047ff, #168bff);
+    box-shadow: 0 0 15px rgba(112,71,255,.3);
+}
+
+.cyber-student-name {
+    font-weight: 700;
+    color: #f3f2ff;
+}
+
+/* Gender & Class */
+
+.cyber-gender {
+    padding: 7px 12px;
+    border-radius: 30px;
+    background: rgba(150,108,255,.15);
+    color: #b79aff;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.cyber-class {
+    padding: 7px 12px;
+    border-radius: 8px;
+    background: rgba(56,165,255,.13);
+    color: #71baff;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Actions */
+
+.cyber-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    margin: 2px;
+    text-decoration: none;
+    transition: .25s;
+}
+
+    .cyber-action:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 0 15px rgba(255,255,255,.12);
+    }
+
+.cyber-edit {
+    background: rgba(56,165,255,.15);
+    color: #55b5ff;
+}
+
+.cyber-view {
+    background: rgba(0,220,160,.13);
+    color: #36e6b0;
+}
+
+.cyber-delete {
+    background: rgba(255,85,120,.14);
+    color: #ff7792;
+}
+
+/* Footer */
+
+.cyber-footer {
+    padding: 17px 24px;
+    color: #929bb8;
+    font-size: 12px;
+    background: #141a2d;
+    border-top: 1px solid #292e4b;
+}
+
+/* Empty State */
+
+.cyber-empty {
+    padding: 55px 20px;
+    text-align: center;
+    color: #929bb8;
+}
+
+    .cyber-empty h5 {
+        color: #f3f2ff;
+    }
+
+    .cyber-empty i {
+        font-size: 45px;
+        color: #a78bff;
+    }
+
+/* Alerts */
+
+.cyber-dashboard .alert {
+    border-radius: 13px;
+    border: 1px solid transparent;
+}
+
+/* ==========================================
+   PAGINATION - CYBER NEON THEME
+========================================== */
+
+.cyber-pagination-wrapper {
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    background: #141a2d;
+    border-top: 1px solid #292e4b;
+}
+
+#paginationInfo {
+    color: #929bb8;
+    font-size: 13px;
+}
+
+.cyber-pagination {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+    .cyber-pagination button {
+        min-width: 36px;
+        height: 36px;
+        padding: 0 10px;
+        border: 1px solid #343a5c;
+        border-radius: 9px;
+        background: #171d34;
+        color: #c4b5fd;
+        font-weight: 700;
+        transition: .3s;
+        cursor: pointer;
+    }
+
+        .cyber-pagination button:hover:not(:disabled),
+        .cyber-pagination button.active {
+            background: linear-gradient(120deg, #8255ff, #398eff);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 0 15px rgba(112,71,255,.35);
+        }
+
+        .cyber-pagination button:disabled {
+            opacity: .35;
+            cursor: not-allowed;
+        }
+
+/* Responsive */
+
+@media(max-width: 768px) {
+
+    .cyber-dashboard {
+        padding: 20px 10px;
+    }
+
+    .cyber-header {
+        padding: 25px 20px;
+    }
+
+    .cyber-search {
+        width: 100%;
+    }
+
+    .cyber-panel-header {
+        padding: 20px;
+    }
+}
+
+@media(max-width: 576px) {
+
+    .cyber-pagination-wrapper {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .cyber-pagination {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+/* Force Complete Page Into Dark Mode */
+
+html,
+body {
+    min-height: 100%;
+    background: #080b18 !important;
+    color: #f3f2ff !important;
+}
+
+body {
+    margin: 0;
+}
+
+main,
+.container,
+.container-fluid,
+.body-content {
+    background: transparent !important;
+    color: #f3f2ff;
+}
+
+.cyber-dashboard {
+    min-height: 100vh;
+    width: 100%;
+    background: #080b18 !important;
+    color: #f3f2ff !important;
+}
+
+/* Remove Bootstrap Light Backgrounds */
+
+.bg-light,
+.bg-white {
+    background: #080b18 !important;
+    color: #f3f2ff !important;
+}
+
+/* Accessibility */
+
+@media(prefers-reduced-motion: reduce) {
+
+    .cyber-dashboard::before {
+        animation: none;
+    }
+
+    .cyber-stat,
+    .cyber-add-btn,
+    .cyber-action {
+        transition: none;
+    }
+}
+
+.cyber-pagination {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 20px;
+    flex-wrap: wrap;
+}
+
+.page-btn {
+    background: #171d34;
+    color: #fff;
+    border: 1px solid #966cff;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+    .page-btn:hover,
+    .page-btn.active {
+        background: #7047ff;
+        color: white;
+    }
+
+/* Pagination */
+
+.cyber-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+#paginationNumbers {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.cyber-page-btn,
+.cyber-page-number {
+    min-width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    border: 1px solid #343a5c;
+    background: #171d34;
+    color: white;
+    cursor: pointer;
+    transition: .3s;
+}
+
+    .cyber-page-number.active,
+    .cyber-page-number:hover,
+    .cyber-page-btn:hover:not(:disabled) {
+        background: #7047ff;
+        border-color: #966cff;
+        color: white;
+    }
+
+    .cyber-page-btn:disabled {
+        opacity: .35;
+        cursor: not-allowed;
+    }
+
+.cyber-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding: 20px 24px;
+}
+
+.cyber-record-info {
+    color: #929bb8;
+    font-size: 13px;
+}
+
+@media(max-width:576px) {
+    .cyber-footer {
+        justify-content: center;
+    }
+}

@@ -1,0 +1,109 @@
+﻿
+/* Create Student Page */
+
+.create-card {
+    max-width: 950px;
+    margin: auto;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.13);
+    backdrop-filter: blur(20px);
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,.4);
+}
+
+.create-content {
+    padding: 35px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+}
+
+    .form-field label {
+        color: #e9d5ff;
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+        .form-field label i {
+            color: #c4b5fd;
+            margin-right: 7px;
+            font-size: 17px;
+        }
+
+.custom-input {
+    background: rgba(255,255,255,.07) !important;
+    border: 1px solid rgba(255,255,255,.15) !important;
+    border-radius: 12px !important;
+    color: white !important;
+    padding: 13px 15px !important;
+    min-height: 48px;
+    transition: .3s;
+}
+
+    .custom-input::placeholder {
+        color: #aaa7c7 !important;
+    }
+
+    .custom-input:focus {
+        border-color: #a78bfa !important;
+        box-shadow: 0 0 0 3px rgba(139,92,246,.15) !important;
+        outline: none;
+    }
+
+    .custom-input option {
+        background: #211d38;
+        color: white;
+    }
+
+.form-field span {
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.validation-box {
+    margin-bottom: 15px;
+}
+
+.create-footer {
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255,255,255,.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn-save {
+    background: linear-gradient(135deg,#9333ea,#6366f1);
+    color: white;
+    cursor: pointer;
+}
+
+    .btn-save:hover {
+        color: white;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(147,51,234,.3);
+    }
+
+@media(max-width:576px) {
+
+    .create-content {
+        padding: 20px;
+    }
+
+    .create-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+        .create-footer .btn-custom {
+            width: 100%;
+            text-align: center;
+        }
+}

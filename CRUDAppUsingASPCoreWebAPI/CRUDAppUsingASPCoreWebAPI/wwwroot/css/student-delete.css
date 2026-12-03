@@ -1,0 +1,50 @@
+﻿
+.delete-confirmation {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 30px;
+    padding: 20px;
+    border-radius: 15px;
+    background: rgba(225, 29, 72, .12);
+    border: 1px solid rgba(251, 113, 133, .3);
+    color: #fda4af;
+}
+
+    .delete-confirmation > i {
+        font-size: 30px;
+        color: #fb7185;
+    }
+
+    .delete-confirmation strong {
+        font-size: 17px;
+        color: #fff;
+    }
+
+    .delete-confirmation p {
+        margin: 5px 0 0;
+        color: #d8a2b0;
+    }
+
+.btn-delete {
+    background: linear-gradient(135deg, #e11d48, #be123c);
+    color: #fff;
+    cursor: pointer;
+}
+
+    .btn-delete:hover {
+        background: linear-gradient(135deg, #be123c, #9f1239);
+        color: white;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(225, 29, 72, .3);
+    }
+
+@media(max-width:576px) {
+    .student-footer form {
+        width: 100%;
+    }
+
+    .btn-delete {
+        width: 100%;
+    }
+}

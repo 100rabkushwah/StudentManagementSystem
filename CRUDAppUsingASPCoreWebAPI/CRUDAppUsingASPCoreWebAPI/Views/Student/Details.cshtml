@@ -1,0 +1,143 @@
+﻿@model CRUDAppUsingASPCoreWebAPI.Models.Student
+
+@{
+    ViewData["Title"] = "Student Profile";
+}
+
+<link rel="stylesheet" href="~/css/student-details.css" asp-append-version="true" />
+
+<div class="student-page">
+
+    <div class="student-card">
+
+        <!-- Profile Header -->
+        <div class="student-top">
+
+            <div class="student-avatar">
+                <i class="bi bi-person-fill"></i>
+            </div>
+
+            <h2 id="studentName">@Model.studentName</h2>
+            <p>Student Profile Details</p>
+
+            <div class="student-id">
+                <i class="bi bi-mortarboard"></i>
+                Student ID: #<span id="studentId">@Model.id</span>
+            </div>
+
+        </div>
+
+        <!-- Personal Information -->
+        <div class="student-content">
+
+            <div class="section-heading">
+                <i class="bi bi-person-vcard"></i>
+                Personal Information
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+                    <div class="detail-box">
+                        <div class="detail-icon">
+                            <i class="bi bi-person"></i>
+                        </div>
+                        <div class="detail-label">Student Name</div>
+                        <div class="detail-value" id="nameValue">@Model.studentName</div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="detail-box">
+                        <div class="detail-icon">
+                            <i class="bi bi-gender-ambiguous"></i>
+                        </div>
+                        <div class="detail-label">Gender</div>
+                        <div class="detail-value" id="genderValue">@Model.studentGender</div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="detail-box">
+                        <div class="detail-icon">
+                            <i class="bi bi-calendar-heart"></i>
+                        </div>
+                        <div class="detail-label">Age</div>
+                        <div class="detail-value" id="ageValue">@Model.age</div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="detail-box">
+                        <div class="detail-icon">
+                            <i class="bi bi-book"></i>
+                        </div>
+                        <div class="detail-label">Standard</div>
+                        <div class="detail-value" id="standardValue">@Model.standard</div>
+                    </div>
+                </div>
+
+                <div class="col-md-12">
+                    <div class="detail-box">
+                        <div class="detail-icon">
+                            <i class="bi bi-people"></i>
+                        </div>
+                        <div class="detail-label">Father's Name</div>
+                        <div class="detail-value" id="fatherValue">@Model.father</div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Pagination -->
+        <div class="student-pagination">
+
+            <button id="prevBtn" type="button">
+                <i class="bi bi-chevron-left"></i>
+            </button>
+
+            <div id="pageNumbers"></div>
+
+            <button id="nextBtn" type="button">
+                <i class="bi bi-chevron-right"></i>
+            </button>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="student-footer">
+
+            <a asp-action="Index" class="btn-custom btn-back">
+                <i class="bi bi-arrow-left"></i>
+                Back to List
+            </a>
+
+            <button type="button" id="deleteBtn" class="btn-custom btn-delete">
+                <i class="bi bi-trash"></i>
+                Delete Student
+            </button>
+
+            <a asp-action="Edit"
+               asp-route-id="@Model.id"
+               data-edit-url="@Url.Action("Edit", "Student")"
+               class="btn-custom btn-edit">
+                <i class="bi bi-pencil-square"></i>
+                Edit Student
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <script type="application/json" id="students-data">
+        @Html.Raw(ViewBag.StudentsJson)
+    </script>
+
+    <script src="~/js/student-details.js" asp-append-version="true"></script>
+}

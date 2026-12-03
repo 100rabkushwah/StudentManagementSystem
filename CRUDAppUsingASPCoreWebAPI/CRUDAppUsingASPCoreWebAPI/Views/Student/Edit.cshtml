@@ -1,0 +1,183 @@
+﻿@model CRUDAppUsingASPCoreWebAPI.Models.Student
+
+@{
+    ViewData["Title"] = "Edit Student";
+}
+
+<link rel="stylesheet" href="~/css/student-details.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/student-edit.css" asp-append-version="true" />
+
+<div class="student-page">
+
+    <div class="edit-card">
+
+        <!-- Header -->
+        <div class="student-top">
+
+            <div class="student-avatar">
+                <i class="bi bi-pencil-square"></i>
+            </div>
+
+            <h2>Edit Student</h2>
+            <p>Update student information</p>
+
+            <div class="student-id">
+                <i class="bi bi-mortarboard"></i>
+                Student ID: #@Model.id
+            </div>
+
+        </div>
+
+        <!-- Edit Form -->
+        <div class="edit-content">
+
+            <div class="section-heading">
+                <i class="bi bi-person-vcard"></i>
+                Personal Information
+            </div>
+
+            <form asp-action="Edit" method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger validation-box">
+                </div>
+
+                <input type="hidden" asp-for="id" />
+
+                <div class="row g-4">
+
+                    <!-- Student ID -->
+                    <div class="col-md-6">
+                        <div class="form-field">
+                            <label asp-for="id">
+                                <i class="bi bi-hash"></i>
+                                Student ID
+                            </label>
+
+                            <input asp-for="id"
+                                   class="form-control edit-input"
+                                   readonly />
+                        </div>
+                    </div>
+
+                    <!-- Student Name -->
+                    <div class="col-md-6">
+                        <div class="form-field">
+                            <label asp-for="studentName">
+                                <i class="bi bi-person"></i>
+                                Student Name
+                            </label>
+
+                            <input asp-for="studentName"
+                                   class="form-control edit-input"
+                                   placeholder="Enter student name" />
+
+                            <span asp-validation-for="studentName"
+                                  class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <!-- Gender -->
+                    <div class="col-md-6">
+                        <div class="form-field">
+                            <label asp-for="studentGender">
+                                <i class="bi bi-gender-ambiguous"></i>
+                                Gender
+                            </label>
+
+                            <select asp-for="studentGender"
+                                    class="form-select edit-input">
+                                <option value="">Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+
+                            <span asp-validation-for="studentGender"
+                                  class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <!-- Age -->
+                    <div class="col-md-6">
+                        <div class="form-field">
+                            <label asp-for="age">
+                                <i class="bi bi-calendar-heart"></i>
+                                Age
+                            </label>
+
+                            <input asp-for="age"
+                                   type="number"
+                                   class="form-control edit-input"
+                                   placeholder="Enter age" />
+
+                            <span asp-validation-for="age"
+                                  class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <!-- Standard -->
+                    <div class="col-md-6">
+                        <div class="form-field">
+                            <label asp-for="standard">
+                                <i class="bi bi-book"></i>
+                                Standard
+                            </label>
+
+                            <input asp-for="standard"
+                                   class="form-control edit-input"
+                                   placeholder="Enter standard" />
+
+                            <span asp-validation-for="standard"
+                                  class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <!-- Father -->
+                    <div class="col-md-6">
+                        <div class="form-field">
+                            <label asp-for="father">
+                                <i class="bi bi-people"></i>
+                                Father's Name
+                            </label>
+
+                            <input asp-for="father"
+                                   class="form-control edit-input"
+                                   placeholder="Enter father's name" />
+
+                            <span asp-validation-for="father"
+                                  class="text-danger"></span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Footer -->
+                <div class="edit-footer">
+
+                    <a asp-action="Index" class="btn-custom btn-back">
+                        <i class="bi bi-arrow-left"></i>
+                        Back to List
+                    </a>
+
+                    <button type="submit" class="btn-custom btn-update">
+                        <i class="bi bi-check-circle-fill"></i>
+                        Save Changes
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script src="~/js/student-edit.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,115 @@
+﻿
+/* Edit Student Page */
+
+.edit-card {
+    max-width: 950px;
+    margin: auto;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.13);
+    backdrop-filter: blur(20px);
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,.4);
+}
+
+.edit-content {
+    padding: 35px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+}
+
+    .form-field label {
+        color: #e9d5ff;
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+        .form-field label i {
+            color: #c4b5fd;
+            margin-right: 7px;
+            font-size: 17px;
+        }
+
+.edit-input {
+    background: rgba(255,255,255,.07) !important;
+    border: 1px solid rgba(255,255,255,.15) !important;
+    border-radius: 12px !important;
+    color: white !important;
+    padding: 13px 15px !important;
+    min-height: 48px;
+    transition: .3s;
+}
+
+    .edit-input::placeholder {
+        color: #aaa7c7 !important;
+    }
+
+    .edit-input:focus {
+        border-color: #a78bfa !important;
+        box-shadow: 0 0 0 3px rgba(139,92,246,.15) !important;
+    }
+
+    .edit-input option {
+        background: #211d38;
+        color: white;
+    }
+
+    .edit-input[readonly] {
+        background: rgba(255,255,255,.03) !important;
+        color: #aaa7c7 !important;
+        cursor: not-allowed;
+    }
+
+.form-field span {
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.validation-box {
+    margin-bottom: 15px;
+}
+
+.edit-footer {
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255,255,255,.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn-update {
+    background: linear-gradient(135deg,#9333ea,#6366f1);
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+    .btn-update:hover {
+        color: white;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(147,51,234,.3);
+    }
+
+@media(max-width:576px) {
+
+    .edit-content {
+        padding: 20px;
+    }
+
+    .edit-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+        .edit-footer .btn-custom {
+            width: 100%;
+            text-align: center;
+        }
+}
