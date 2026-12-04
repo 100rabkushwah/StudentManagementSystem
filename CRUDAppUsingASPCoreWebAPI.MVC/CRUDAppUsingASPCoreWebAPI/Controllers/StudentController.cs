@@ -9,7 +9,7 @@ namespace CRUDAppUsingASPCoreWebAPI.Controllers
 {
     public class StudentController : Controller
     {
-        private string url = "http://studentmanagementsystemapi.runasp.net/api/StudentAPI/"; //this is our root url
+        private string url = "https://studentmanagementsystemapi.runasp.net/api/StudentAPI/"; //this is our root url
         private HttpClient client = new HttpClient();
         [HttpGet]
         public IActionResult Index()
